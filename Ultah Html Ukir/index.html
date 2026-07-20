@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Birthday Surprise 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PEMUTAR MUSIK MULTI-LAGU (AUTO-NEXT OTOMATIS) -->
+    <audio id="bgm" onended="playNextSong()">
+        <source id="bgm-source" src="Bentang Jarak Asmara.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="hbd">
+        <source src="hbdsound.mpeg" type="audio/mpeg">
+    </audio>
+
+    <audio id="pop-sfx">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- KONTROL MUSIK & PILIHAN PLAYLIST MELAYANG -->
+    <div id="music-control-box" style="display: none;">
+        <div id="music-control" onclick="toggleMusic()">
+            <span id="music-icon">🎵</span>
+        </div>
+        <select id="playlist-select" onchange="changePlaylist(this)">
+            <option value="Bentang Jarak Asmara.mp3">Bentang Jarak Asmara 💖</option>
+            <option value="Beautifull.mpeg">Beautifull ✨</option>
+            <option value="Foto Kita Blur.mpeg">Foto Kita Blur 🌸</option>
+            <option value="Niscaya.mpeg">Niscaya 🌻</option>
+            <option value="Satu Hari Di Bulan Juni.mpeg">Satu Hari Di Bulan Juni 🎀</option>
+        </select>
+    </div>
+
+    <div class="flower-burst" id="flower-burst"></div>
+
+    <!-- Halaman 1: Klik Kado -->
+    <section class="section active" id="sec-gift">
+        <div class="gift-wrapper" id="gift-box">
+            <div class="gift-icon">🎁</div>
+            <p class="tap-text">A LITTLE BIRTHDAY SURPRISE<br><span>TAP ANYWHERE</span></p>
+        </div>
+    </section>
+
+    <!-- Halaman 2: Main Content -->
+    <section class="section" id="sec-main">
+        <div class="scroll-container">
+            
+            <div class="fade-in-up text-center page-height">
+                <p class="greet-tag">happy birthday</p>
+                <h1 class="main-title">To The Beautiful Girl,<br><span class="highlight">Ukirna ✨</span></h1>
+                <p class="scroll-hint">SCROLL TO EXPLORE ↓</p>
+            </div>
+
+            <div class="fade-in-up text-center page-height" style="padding-top: 40px;">
+                <p class="section-tag">⏳ time your existence</p>
+                <h2 class="sub-title" style="margin-bottom: 25px;">On This Earth</h2>
+                
+                <!-- KOTAK WAKTU BENTUK LOVE -->
+                <div style="position: relative; max-width: 480px; height: 380px; margin: 10px auto 0; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <svg viewBox="0 0 100 100" style="position: absolute; top: 52%; left: 50%; width: 520px; height: 520px; transform: translate(-50%, -50%); z-index: 0; filter: drop-shadow(0 0 15px rgba(255,155,187,0.6)); pointer-events: none;">
+                        <path d="M 50 92 C 5 70, -2 22, 22 8 C 38 -2, 50 20, 50 20 C 50 20, 62 -2, 78 8 C 102 22, 95 70, 50 92 Z" fill="rgba(255,155,187,0.02)" stroke="#ff9bbb" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                        <div style="display: flex; gap: 12px; justify-content: center;">
+                            <div class="time-box"><span id="years">00</span><p>YEARS</p></div>
+                            <div class="time-box"><span id="months">00</span><p>MONTHS</p></div>
+                            <div class="time-box"><span id="days">00</span><p>DAYS</p></div>
+                        </div>
+                        <div style="display: flex; gap: 12px; justify-content: center;">
+                            <div class="time-box"><span id="hours">00</span><p>HOURS</p></div>
+                            <div class="time-box"><span id="minutes">00</span><p>MINUTES</p></div>
+                            <div class="time-box"><span id="seconds">00</span><p>SECONDS</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KUIS INTERAKTIF (3 PERTANYAAN) -->
+            <div class="fade-in-up text-center page-height">
+                <h2 class="section-title">Seberapa Kenal Kamu? 🤭</h2>
+                <p class="sm-txt" style="margin-bottom: 20px;">Coba jawab 3 pertanyaan kecil ini dulu!</p>
+                <div class="quiz-box" id="quiz-container">
+                    <p id="quiz-question" style="font-size: 0.95rem; margin-bottom: 15px; color:#ffb6c1; font-weight:bold;">1. Siapa orang paling manis di hidupmu sekarang?</p>
+                    <div id="quiz-options" style="display:flex; flex-direction:column; gap:10px;">
+                        <button class="game-btn" onclick="answerQuiz(1, false)">Temen sebelah kos</button>
+                        <button class="game-btn" onclick="answerQuiz(1, true)">Ukirna dong (Pasti!) 💖</button>
+                        <button class="game-btn" onclick="answerQuiz(1, false)">Kucing garong</button>
+                    </div>
+                    <p id="quiz-feedback" style="margin-top: 15px; font-size: 0.85rem; font-weight: bold;"></p>
+                </div>
+            </div>
+
+            <div class="fade-in-up page-height">
+                <h2 class="section-title text-center">Good Things About You ✨</h2>
+                <p class="text-center sm-txt">Tap a card to unlock</p>
+                <div class="reason-grid">
+                    <div class="reason-card" onclick="revealCard(this)">
+                        <div class="card-front">🔒</div>
+                        <div class="card-back"><h3>Your Kindness 🌸</h3><p>Kamu tuh ramah dan sangat peduli ama orang orang di sekelilingmu.</p></div>
+                    </div>
+                    <div class="reason-card" onclick="revealCard(this)">
+                        <div class="card-front">🔒</div>
+                        <div class="card-back"><h3>Your Mindset 🧠</h3><p>Punya pemikiran yang dewasa dan pembawaan yang tenang (Reyaaal!!).</p></div>
+                    </div>
+                    <div class="reason-card" onclick="revealCard(this)">
+                        <div class="card-front">🔒</div>
+                        <div class="card-back"><h3>Your Spirit ⚡</h3><p>Selalu fokus dan punya semangat tinggi sama hal yang kamu kerjain.</p></div>
+                    </div>
+                    <div class="reason-card" onclick="revealCard(this)">
+                        <div class="card-front">🔒</div>
+                        <div class="card-back"><h3>Your Helpfulness 🤝</h3><p>Gak segan buat bantu orang lain (kamu heebaaaaaat!!!!!!!!!).</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALERI FOTO 10 LENGKAP -->
+            <div class="fade-in-up text-center">
+                <h2 class="section-title">Some Good Moments 📸</h2>
+                <p class="sm-txt" style="margin-bottom: 25px;">Berbagai pesona dari seorang Ukirna ✨ (Klik foto untuk perbesar)</p>
+                
+                <div class="sweet-gallery">
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir1.jpeg" alt="Ukir 1"></div><p class="sweet-caption">Senyum Bikin Adem ✨</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir2.jpeg" alt="Ukir 2"></div><p class="sweet-caption">Aura Positifnya 🌸</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir3.jpeg" alt="Ukir 3"></div><p class="sweet-caption">Gaya Kece Badai 😎</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir4.jpeg" alt="Ukir 4"></div><p class="sweet-caption">Tatapan yang Teduh 💖</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir5.png" alt="Ukir 5"></div><p class="sweet-caption">Vibes Natural 🌟</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir6.png" alt="Ukir 6"></div><p class="sweet-caption">Selalu Ceria 🎀</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir7.png" alt="Ukir 7"></div><p class="sweet-caption">Moodbooster 🌻</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir8.png" alt="Ukir 8"></div><p class="sweet-caption">Cantik Natural 🥰</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir9.png" alt="Ukir 9"></div><p class="sweet-caption">The Best Person 👑</p></div>
+                    <div class="sweet-frame" onclick="playPopSfx()"><div class="washi-tape"></div><div class="frame-inner"><img src="ukir10.jpeg" alt="Ukir 10"></div><p class="sweet-caption">Cantik Maksimal 🌻</p></div>
+                </div>
+
+                <!-- DIGITAL BOUQUET (POT BUNGA ESTETIK) -->
+                <div class="fade-in-up text-center" style="margin-top: 50px;">
+                    <h2 class="section-title">Digital Bouquet 💐</h2>
+                    <p class="sm-txt" style="margin-bottom: 15px;">Setiap bunga menyimpan pesan hangat khusus untukmu. Ketuk bunganya ya! ✨</p>
+                    
+                    <div class="bouquet-container">
+                        <div class="flower-pot-area">
+                            <span class="floating-flower" style="top: 15px; left: 15%; animation-delay: 0s;" onclick="showBouquetMessage('Senyumanmu selalu berhasil bikin hari-hari jadi lebih cerah dan hangat. ✨')">🌸</span>
+                            <span class="floating-flower" style="top: 40px; left: 30%; animation-delay: 0.5s;" onclick="showBouquetMessage('Terima kasih udah jadi orang hebat yang selalu kuat dan menginspirasi. 🌷')">🌷</span>
+                            <span class="floating-flower" style="top: 10px; left: 48%; animation-delay: 1s;" onclick="showBouquetMessage('Kamu itu berharga banget, jangan lupa bahagia terus ya setiap hari! 💖')">🌻</span>
+                            <span class="floating-flower" style="top: 35px; left: 68%; animation-delay: 1.5s;" onclick="showBouquetMessage('Semoga di umur yang baru ini semua impian dan urusanmu dilancarkan. 🎀')">🌺</span>
+                            <span class="floating-flower" style="top: 15px; left: 82%; animation-delay: 0.3s;" onclick="showBouquetMessage('Tetap jadi Ukirna yang baik hati, manis, dan ceria ya! 🌸')">🌹</span>
+                            
+                            <span class="floating-flower" style="top: 80px; left: 22%; animation-delay: 0.7s;" onclick="showBouquetMessage('Kalau lagi capek, istirahat ya. Jangan diporsir terus tenaganya. ☕')">🌼</span>
+                            <span class="floating-flower" style="top: 90px; left: 38%; animation-delay: 1.2s;" onclick="showBouquetMessage('Kehadiranmu di hidup ini adalah hal paling manis yang disyukuri. 🥰')">🌷</span>
+                            <span class="floating-flower" style="top: 85px; left: 58%; animation-delay: 0.4s;" onclick="showBouquetMessage('Semua hal baik semoga selalu menyertai langkah kaki ke depannya. 🌟')">🌸</span>
+                            <span class="floating-flower" style="top: 80px; left: 75%; animation-delay: 0.9s;" onclick="showBouquetMessage('You are loved, today and always! Selamat ulang tahun ya! 💖')">🌻</span>
+
+                            <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 2.8rem;">🪴</div>
+                        </div>
+                        <div class="bouquet-message-box" id="bouquet-msg">
+                            👈 Ketuk salah satu bunga di atas untuk membaca pesannya, ya! 🌸
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message-box">
+                    <h3>Happy 20th Birthday, Ukirna! 🎉</h3>
+                    <p>Selamat ulang tahun! Nggak kerasa waktu jalan cepet banget dan sekarang kamu udah masuk umur 20 tahun. Selamat uda resmi masuk kepala 2 ya adek beda 11 hari. Welcome to the 20s club!</p>
+                    <p>Semoga di umur yang baru ini kamu sehat selalu, dilancarin urusan kuliah serta kerjaannya, apalagi ada yang pusing ni affiliate affiliatenyaaa, yang sabar Ukir, ujian bersama orang sabar, dan juga dijauhin dari stres-stres yang nggak perlu. Kalau lagi capek atau nemu hari yang berat, dibawa santai aja dan jangan lupa istirahat.</p>
+                    <p>Aku mah akan selalu dukung hal-hal positif yang lagi kamu usahain. Tetap fokus sama apa yang pengen kamu capai, aku yakin kamu bisa wujudin rencana-rencanamu dengan baik ke depannya.</p>
+                    <p>Btw, ada hal lainnya lohh, coba deh klik tombol ituuuu, pasti bakal bakal! Have an awesome day Ukir!</p>
+                    <p class="sign">— Your your lah</p>
+                    
+                    <button class="secret-btn" onclick="openUltimateSurprise()">Ayo tekaannn!! 🎁✨</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Halaman Kejutan Akhir: Tiup Lilin -->
+    <section class="section" id="sec-surprise">
+        <div class="ultimate-card">
+            <h2 class="animate-pop">Happy Level Up Day! 🐾💖</h2>
+            <p>Satu tradisi kecil sebelum selesai...</p>
+            
+            <div class="cake-container">
+                <div class="strawberry sb-1"></div>
+                <div class="strawberry sb-2"></div>
+                <div class="strawberry sb-3"></div>
+                <div class="strawberry sb-4"></div>
+                
+                <div class="flame" id="flame"></div>
+                <div class="candle"></div>
+                
+                <div class="cake tier-1"><div class="cream"></div><div class="sprinkles"></div></div>
+                <div class="cake tier-2"><div class="cream"></div><div class="sprinkles"></div></div>
+                <div class="cake tier-3"><div class="cream"></div><div class="sprinkles"></div></div>
+            </div>
+            
+            <button id="blow-btn" onclick="blowCandle()">Tiup Lilinnya! 🎂</button>
+            <h1 id="wish-text" class="hidden-wish">Make a Wish Realized! ✨ Semoga Kebaikan Menyertaimu! 🌸</h1>
+        </div>
+    </section>
+
+    <!-- Halaman Khusus Mini Games -->
+    <section class="section" id="sec-games-hub">
+        <div class="ultimate-card fade-in-up visible">
+            <h2 class="animate-pop">Arcade Game Hub 🎮</h2>
+            <p class="sm-txt" style="margin-bottom: 20px;">Karena semua kejutan sudah siap, ayo mainin beberapa game sederhana ini ✨</p>
+            <div class="game-buttons-grid" style="grid-template-columns: 1fr; gap: 12px; margin-bottom: 15px;">
+                <button class="game-btn" style="padding:15px; font-size:0.95rem;" onclick="playGame('match')">🧩 Cocokkan Gambar</button>
+                <button class="game-btn" style="padding:15px; font-size:0.95rem;" onclick="playGame('block')">🧱 Susun Blok</button>
+                <button class="game-btn" style="padding:15px; font-size:0.95rem;" onclick="playGame('find')">🔍 Cari Sesuatu</button>
+                <button class="game-btn" style="padding:15px; font-size:0.95rem;" onclick="playGame('pop')">🎈 Pecahin Balon</button>
+            </div>
+            <!-- Tombol Kembali ke Halaman Utama -->
+            <button class="game-btn" style="width:100%; padding:12px; background:rgba(255,255,255,0.1); border-color:#ff9bbb;" onclick="goBackToMain()">🔙 Kembali ke Halaman Utama</button>
+        </div>
+    </section>
+
+    <!-- Modal Fullscreen Foto -->
+    <div id="photo-modal" onclick="closePhotoModal()">
+        <span class="close-modal">&times;</span>
+        <img id="modal-img" src="" alt="Fullscreen Foto">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
